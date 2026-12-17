@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0A4B54" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#083238" />
+  <meta name="color-scheme" content="light" />
+  <meta name="description" content="ExploreX — Roteiros exclusivos com guias locais certificados. Descubra destinos, passeios de barco, trilhas e experiências memoráveis com reserva imediata." />
+  <title>ExploreX — Turismo, Passeios &amp; Experiências Memoráveis</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A4B54'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23D9822B' stroke-width='2'/%3E%3Cpolygon points='19.5,12.5 14.2,14.2 12.5,19.5 17.8,17.8' fill='%23D9822B'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      future: {
+        hoverOnlyWhenSupported: true
+      },
+      theme: {
+        extend: {
+          colors: {
+            ocean: {
+              DEFAULT: '#0A4B54',
+              deep: '#083238',
+              ink: '#122428',
+              ice: '#EBF2F3'
+            },
+            amberbrand: {
+              DEFAULT: '#D9822B',
+              hover: '#C4711E',
+              light: '#EBA04E'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body class="bg-[#F7F9FA] text-[#122428] antialiased selection:bg-[#D9822B]/20 selection:text-[#0A4B54]">
+
+  <!-- COMPONENTE 1: HEADER & NAVIGATION BAR -->
+  <header id="site-header" class="site-header fixed top-0 left-0 w-full z-50 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      <a href="#topo" class="inline-flex items-center gap-2.5 text-white whitespace-nowrap group focus:outline-none">
+        <span class="logo-icon inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white/10 border border-white/20 text-[#D9822B] transition-colors">
+          <i data-lucide="compass" class="w-5 h-5"></i>
+        </span>
+        <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight whitespace-nowrap">ExploreX</span>
+      </a>
+
+      <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-7 text-sm font-medium text-white/90">
+        <a href="#destinos" class="nav-link whitespace-nowrap transition-colors">Destinos</a>
+        <a href="#passeios" class="nav-link whitespace-nowrap transition-colors">Passeios</a>
+        <a href="#experiencias" class="nav-link whitespace-nowrap transition-colors">Experiências</a>
+        <a href="#sobre" class="nav-link whitespace-nowrap transition-colors">Sobre Nós</a>
+        <a href="#contato" class="nav-link whitespace-nowrap transition-colors">Contato</a>
+      </nav>
+
+      <div class="flex items-center gap-3 sm:gap-4">
+        <button
+          id="header-search-btn"
+          type="button"
+          aria-label="Buscar passeios"
+          class="btn-press inline-flex items-center justify-center w-10 h-10 rounded-full text-white/90 hover:text-[#D9822B] hover:bg-white/10 transition-colors"
+        >
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </button>
+
+        <a
+          href="https://wa.me/5511999992026?text=Ol%C3%A1!%20Gostaria%20de%20informacoes%20sobre%20os%20passeios%20da%20ExploreX."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden xl:inline-flex items-center gap-2 text-xs font-medium text-white/90 bg-white/10 border border-white/15 px-3 py-1.5 rounded-full whitespace-nowrap hover:border-white/30 transition-colors"
+        >
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
+          Suporte 24h
+        </a>
+
+        <a
+          href="#contato"
+          class="btn-press cta-amber hidden sm:inline-flex items-center gap-2 bg-[#D9822B] text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-lg whitespace-nowrap"
+        >
+          <span>Agendar Passeio</span>
+        </a>
+
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          class="btn-press lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 border border-white/20 text-white"
+        >
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div
+    id="mobile-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu de navegação móvel"
+    class="mobile-drawer fixed inset-0 z-50 bg-[#083238]/95 backdrop-blur-xl flex flex-col justify-between p-6 pt-8 pb-10 lg:hidden"
+  >
+    <div class="flex items-center justify-between">
+      <a href="#topo" class="mobile-nav-link inline-flex items-center gap-2.5 text-white whitespace-nowrap">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white/10 border border-white/20 text-[#D9822B]">
+          <i data-lucide="compass" class="w-5 h-5"></i>
+        </span>
+        <span class="font-serif text-2xl font-bold tracking-tight whitespace-nowrap">ExploreX</span>
+      </a>
+      <button
+        id="mobile-menu-close"
+        type="button"
+        aria-label="Fechar menu"
+        class="btn-press inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 border border-white/20 text-white"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <nav class="flex flex-col gap-5 my-auto py-8" aria-label="Links móveis">
+      <a href="#destinos" class="mobile-nav-link font-serif text-3xl text-white hover:text-[#D9822B] transition-colors whitespace-nowrap">Destinos</a>
+      <a href="#passeios" class="mobile-nav-link font-serif text-3xl text-white hover:text-[#D9822B] transition-colors whitespace-nowrap">Passeios</a>
+      <a href="#experiencias" class="mobile-nav-link font-serif text-3xl text-white hover:text-[#D9822B] transition-colors whitespace-nowrap">Experiências</a>
+      <a href="#sobre" class="mobile-nav-link font-serif text-3xl text-white hover:text-[#D9822B] transition-colors whitespace-nowrap">Sobre Nós</a>
+      <a href="#contato" class="mobile-nav-link font-serif text-3xl text-white hover:text-[#D9822B] transition-colors whitespace-nowrap">Contato</a>
+    </nav>
+
+    <div class="space-y-4 border-t border-white/15 pt-6">
+      <div class="flex items-center gap-2 text-sm text-white/80">
+        <span class="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+        <span>Suporte 24h • 0800 555 2026</span>
+      </div>
+      <a
+        href="#contato"
+        class="mobile-nav-link btn-press cta-amber block text-center w-full bg-[#D9822B] text-white font-semibold py-3.5 px-6 rounded-xl shadow-lg whitespace-nowrap"
+      >
+        Agendar Passeio
+      </a>
+    </div>
+  </div>
+
+  <main id="topo">
+
+    <!-- SEÇÃO 2: HERO SECTION -->
+    <section class="hero-section relative flex items-center overflow-hidden bg-[#0A4B54] pt-28 pb-24 lg:pt-32 lg:pb-28">
+      <div class="hero-bg absolute -inset-y-14 inset-x-0 pointer-events-none select-none overflow-hidden">
+        <img
+          src="assets/images/hero-coastal.jpg"
+          alt="Viajantes caminhando por trilha costeira com vista para enseada de águas turquesas e catamarã ancorado"
+          class="hero-kenburns w-full h-full object-cover object-center"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="hero-scrim absolute inset-0 pointer-events-none"></div>
+      <div aria-hidden="true" class="ambient-orb absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#D9822B]/15 blur-3xl pointer-events-none"></div>
+      <div aria-hidden="true" class="ambient-orb-delayed absolute bottom-0 right-1/4 w-80 h-80 rounded-full bg-[#208A99]/25 blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <h1 class="hero-lead font-serif text-3xl sm:text-4xl lg:text-[3.25rem] font-bold text-white leading-[1.12] tracking-tight">
+            Descubra o Mundo do Seu Jeito
+            <span class="block mt-2 font-medium italic text-[#EBA04E]">
+              Passeios &amp; Experiências Memoráveis
+            </span>
+          </h1>
+
+          <p class="hero-support mt-5 text-base sm:text-lg text-white/90 leading-relaxed max-w-xl">
+            Roteiros exclusivos com guias locais certificados, tudo planejado para você apenas viver o momento.
+          </p>
+
+          <div class="hero-cta mt-7">
+            <a
+              href="#contato"
+              class="btn-press cta-amber inline-flex items-center gap-2.5 bg-[#D9822B] text-white font-semibold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-xl whitespace-nowrap"
+            >
+              <span>Agendar Meu Passeio</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <div class="hero-badge mt-6 glass-pill px-4 py-2.5 sm:py-2 rounded-2xl sm:rounded-full inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-white/95">
+            <span class="text-[#EBA04E] font-semibold inline-flex items-center gap-1">
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              4.9
+            </span>
+            <span class="text-white/90">(Mais de 12 mil viajantes atendidos)</span>
+            <span class="hidden sm:inline text-white/40" aria-hidden="true">•</span>
+            <span class="font-medium text-[#F5BE7A]">Ganhe 15% OFF na primeira reserva</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: WIDGET DE BUSCA & RESERVA (FLOATING SEARCH BAR) -->
+    <section aria-label="Busca rápida de passeios" class="relative z-30 px-4 sm:px-6 -mt-12 md:-mt-14">
+      <div class="hero-search-bar max-w-6xl mx-auto">
+        <form id="hero-search-form" class="glass-search rounded-2xl p-4 sm:p-6 flex flex-wrap lg:flex-nowrap gap-4 items-end">
+          <!-- Campo 1: Para onde vamos? -->
+          <div class="w-full sm:w-[calc(50%-0.5rem)] lg:flex-[1.65]">
+            <label for="search-destination" class="block text-xs font-semibold uppercase tracking-wider text-[#0A4B54]/75 mb-1.5">
+              Para onde vamos?
+            </label>
+            <div class="relative flex items-center">
+              <i data-lucide="map-pin" class="w-4 h-4 text-[#D9822B] absolute left-3.5 pointer-events-none"></i>
+              <input
+                id="search-destination"
+                type="text"
+                list="destinations-datalist"
+                placeholder="Pesquise cidade, estado ou atração..."
+                class="w-full pl-10 pr-3.5 py-3 rounded-xl bg-white/90 border border-[#0A4B54]/15 text-sm text-[#122428] placeholder:text-[#122428]/45 focus:outline-none focus:border-[#D9822B] focus:ring-2 focus:ring-[#D9822B]/20 transition-colors"
+              />
+              <datalist id="destinations-datalist">
+                <option value="Fernando de Noronha, PE"></option>
+                <option value="Lençóis Maranhenses, MA"></option>
+                <option value="Costa Amalfitana, Itália"></option>
+                <option value="Trilha das Piscinas Naturais"></option>
+                <option value="Passeio de Barco & Snorkel"></option>
+                <option value="Expedição Pôr do Sol & Falésias"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <!-- Campo 2: Tipo de Passeio -->
+          <div class="w-full sm:w-[calc(50%-0.5rem)] lg:flex-1 lg:min-w-[210px] relative" data-custom-dropdown="search-type">
+            <span id="search-type-label-text" class="block text-xs font-semibold uppercase tracking-wider text-[#0A4B54]/75 mb-1.5 whitespace-nowrap">
+              Tipo de Passeio
+            </span>
+            <input type="hidden" id="search-type" value="todos" />
+            <button
+              type="button"
+              id="search-type-trigger"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-labelledby="search-type-label-text search-type-selected"
+              class="btn-press w-full pl-10 pr-9 py-3 rounded-xl bg-white/90 border border-[#0A4B54]/15 text-sm text-[#122428] text-left relative flex items-center focus:outline-none focus:border-[#D9822B] focus:ring-2 focus:ring-[#D9822B]/20 transition-colors"
+            >
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#D9822B] absolute left-3.5 pointer-events-none"></i>
+              <span id="search-type-selected" class="truncate whitespace-nowrap">Todos os passeios</span>
+              <i data-lucide="chevron-down" class="dropdown-chevron w-4 h-4 text-[#0A4B54]/65 absolute right-3 pointer-events-none transition-transform duration-150"></i>
+            </button>
+            <ul
+              role="listbox"
+              aria-labelledby="search-type-label-text"
+              class="custom-dropdown-menu hidden absolute left-0 right-0 mt-2 bg-white rounded-xl shadow-2xl border border-[#0A4B54]/15 py-1.5 z-40 text-sm text-[#122428]"
+            >
+              <li role="option" aria-selected="true" data-value="todos" class="px-4 py-2.5 cursor-pointer hover:bg-[#EBF2F3] font-semibold text-[#0A4B54]">Todos os passeios</li>
+              <li role="option" aria-selected="false" data-value="praia" class="px-4 py-2.5 cursor-pointer hover:bg-[#EBF2F3]">Praia &amp; Mar</li>
+              <li role="option" aria-selected="false" data-value="aventura" class="px-4 py-2.5 cursor-pointer hover:bg-[#EBF2F3]">Trilhas &amp; Aventura</li>
+              <li role="option" aria-selected="false" data-value="cultural" class="px-4 py-2.5 cursor-pointer hover:bg-[#EBF2F3]">Cultura &amp; História</li>
+              <li role="option" aria-selected="false" data-value="sunset" class="px-4 py-2.5 cursor-pointer hover:bg-[#EBF2F3]">Ecoturismo &amp; Sunset</li>
+            </ul>
+          </div>
+
+          <!-- Campo 3: Data da Viagem -->
+          <div class="w-full sm:w-[calc(50%-0.5rem)] lg:flex-[0.9]">
+            <label for="search-date" class="block text-xs font-semibold uppercase tracking-wider text-[#0A4B54]/75 mb-1.5">
+              Data da Viagem
+            </label>
+            <div class="relative flex items-center">
+              <i data-lucide="calendar" class="w-4 h-4 text-[#D9822B] absolute left-3.5 pointer-events-none"></i>
+              <input
+                id="search-date"
+                type="date"
+                aria-label="Selecione a data"
+                class="w-full pl-10 pr-3 py-3 rounded-xl bg-white/90 border border-[#0A4B54]/15 text-sm text-[#122428] focus:outline-none focus:border-[#D9822B] focus:ring-2 focus:ring-[#D9822B]/20 transition-colors"
+              />
+            </div>
+          </div>
+
+          <!-- Campo 4: Viajantes -->
+          <div class="w-full sm:w-[calc(50%-0.5rem)] lg:w-[155px] shrink-0">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-[#0A4B54]/75 mb-1.5">
+              Viajantes
+            </span>
+            <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white/90 border border-[#0A4B54]/15">
+              <button
+                id="travelers-dec"
+                type="button"
+                aria-label="Diminuir viajantes"
+                class="btn-press w-7 h-7 rounded-lg bg-[#EBF2F3] text-[#0A4B54] flex items-center justify-center hover:bg-[#0A4B54] hover:text-white transition-colors"
+              >
+                <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+              </button>
+              <span id="travelers-display" class="text-sm font-semibold text-[#122428] whitespace-nowrap px-2">
+                2 Adultos
+              </span>
+              <button
+                id="travelers-inc"
+                type="button"
+                aria-label="Aumentar viajantes"
+                class="btn-press w-7 h-7 rounded-lg bg-[#EBF2F3] text-[#0A4B54] flex items-center justify-center hover:bg-[#0A4B54] hover:text-white transition-colors"
+              >
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Botão CTA -->
+          <div class="w-full lg:w-auto">
+            <button
+              type="submit"
+              class="btn-press cta-amber w-full lg:w-auto inline-flex items-center justify-center gap-2 bg-[#D9822B] text-white font-semibold text-sm px-6 py-3.5 rounded-xl shadow-lg whitespace-nowrap"
+            >
+              <span>Buscar Passeios</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </form>
+
+        <p class="mt-3.5 text-center text-xs sm:text-sm text-[#122428]/70 font-medium">
+          <span class="text-[#0A4B54] font-semibold">✓</span> Confirmação instantânea
+          <span class="mx-1.5 text-[#122428]/30">•</span> Cancelamento grátis na maioria das atividades
+          <span class="mx-1.5 text-[#122428]/30">•</span> Sem taxas ocultas
+        </p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: DESTINOS EM DESTAQUE -->
+    <section id="destinos" class="pt-24 md:pt-32 pb-24 md:pb-32 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-14">
+          <div class="max-w-2xl">
+            <p class="reveal-eyebrow text-xs font-bold uppercase tracking-[0.2em] text-[#D9822B] mb-3">
+              EXPLORE O INCRÍVEL
+            </p>
+            <h2 class="reveal-title font-serif text-3xl sm:text-4xl font-bold text-[#0A4B54]">
+              Destinos em Destaque
+            </h2>
+            <p class="reveal-subtitle mt-3 text-[#122428]/75 text-base sm:text-lg leading-relaxed">
+              Os lugares mais desejados por viajantes, prontos para serem explorados com quem entende do assunto.
+            </p>
+          </div>
+          <a
+            href="#passeios"
+            data-filter-reset
+            class="inline-flex items-center gap-2 text-sm font-semibold text-[#0A4B54] hover:text-[#D9822B] transition-colors whitespace-nowrap group"
+          >
+            <span>Ver Todos os Destinos</span>
+            <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="stagger-container grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
+          <!-- Card 1: Fernando de Noronha, PE -->
+          <article class="stagger-card interactive-card group relative rounded-2xl overflow-hidden bg-[#0A4B54] shadow-lg aspect-[4/3] sm:aspect-[16/11] md:aspect-[4/3]">
+            <img
+              src="assets/images/dest-noronha.jpg"
+              alt="Vista aérea do Morro Dois Irmãos em Fernando de Noronha, PE com mar azul-turquesa"
+              decoding="async"
+              class="card-media absolute inset-0 w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#083238]/95 via-[#0A4B54]/35 to-transparent"></div>
+
+            <span class="absolute top-4 left-4 glass-pill text-white text-xs font-semibold px-3 py-1 rounded-full">
+              Praia
+            </span>
+
+            <div class="relative z-10 h-full flex flex-col justify-end p-6 text-white">
+              <h3 class="font-serif text-2xl font-bold leading-snug">
+                Fernando de Noronha, PE
+              </h3>
+              <div class="mt-2 flex items-center gap-2 text-xs sm:text-sm text-white/90">
+                <span class="text-[#EBA04E] font-semibold">★ 4.9</span>
+                <span class="text-white/75">(42 avaliações)</span>
+              </div>
+              <div class="mt-4 pt-4 border-t border-white/15 flex items-center justify-between gap-4">
+                <span class="text-sm font-semibold text-white/95 whitespace-nowrap">
+                  A partir de <strong class="text-[#F5BE7A]">R$ 380</strong>
+                </span>
+                <button
+                  type="button"
+                  data-select-destination="praia"
+                  class="btn-press inline-flex items-center gap-1.5 text-sm font-semibold text-[#F5BE7A] hover:text-white transition-colors whitespace-nowrap"
+                >
+                  <span>Ver Passeios</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Lençóis Maranhenses, MA -->
+          <article class="stagger-card interactive-card group relative rounded-2xl overflow-hidden bg-[#0A4B54] shadow-lg aspect-[4/3] sm:aspect-[16/11] md:aspect-[4/3]">
+            <img
+              src="assets/images/dest-lencois.jpg"
+              alt="Dunas brancas e lagoas cristalinas nos Lençóis Maranhenses, MA"
+              decoding="async"
+              class="card-media absolute inset-0 w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#083238]/95 via-[#0A4B54]/35 to-transparent"></div>
+
+            <span class="absolute top-4 left-4 glass-pill text-white text-xs font-semibold px-3 py-1 rounded-full">
+              Aventura
+            </span>
+
+            <div class="relative z-10 h-full flex flex-col justify-end p-6 text-white">
+              <h3 class="font-serif text-2xl font-bold leading-snug">
+                Lençóis Maranhenses, MA
+              </h3>
+              <div class="mt-2 flex items-center gap-2 text-xs sm:text-sm text-white/90">
+                <span class="text-[#EBA04E] font-semibold">★ 4.8</span>
+                <span class="text-white/75">(16 avaliações)</span>
+              </div>
+              <div class="mt-4 pt-4 border-t border-white/15 flex items-center justify-between gap-4">
+                <span class="text-sm font-semibold text-white/95 whitespace-nowrap">
+                  A partir de <strong class="text-[#F5BE7A]">R$ 380</strong>
+                </span>
+                <button
+                  type="button"
+                  data-select-destination="aventura"
+                  class="btn-press inline-flex items-center gap-1.5 text-sm font-semibold text-[#F5BE7A] hover:text-white transition-colors whitespace-nowrap"
+                >
+                  <span>Ver Passeios</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Costa Amalfitana, Itália -->
+          <article class="stagger-card interactive-card group relative rounded-2xl overflow-hidden bg-[#0A4B54] shadow-lg aspect-[4/3] sm:aspect-[16/11] md:aspect-[4/3]">
+            <img
+              src="assets/images/dest-amalfi.jpg"
+              alt="Vilarejo colorido nas falésias da Costa Amalfitana, Itália"
+              decoding="async"
+              class="card-media absolute inset-0 w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#083238]/95 via-[#0A4B54]/35 to-transparent"></div>
+
+            <span class="absolute top-4 left-4 glass-pill text-white text-xs font-semibold px-3 py-1 rounded-full">
+              Cultural
+            </span>
+
+            <div class="relative z-10 h-full flex flex-col justify-end p-6 text-white">
+              <h3 class="font-serif text-2xl font-bold leading-snug">
+                Costa Amalfitana, Itália
+              </h3>
+              <div class="mt-2 flex items-center gap-2 text-xs sm:text-sm text-white/90">
+                <span class="text-[#EBA04E] font-semibold">★ 4.9</span>
+                <span class="text-white/75">(35 avaliações)</span>
+              </div>
+              <div class="mt-4 pt-4 border-t border-white/15 flex items-center justify-between gap-4">
+                <span class="text-sm font-semibold text-white/95 whitespace-nowrap">
+                  A partir de <strong class="text-[#F5BE7A]">R$ 380</strong>
+                </span>
+                <button
+                  type="button"
+                  data-select-destination="cultural"
+                  class="btn-press inline-flex items-center gap-1.5 text-sm font-semibold text-[#F5BE7A] hover:text-white transition-colors whitespace-nowrap"
+                >
+                  <span>Ver Passeios</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5: PASSEIOS MAIS DESEJADOS (TOURS & TABS) -->
+    <section id="passeios" class="py-24 md:py-32 lg:py-36 px-4 sm:px-6 lg:px-8 bg-[#EBF2F3]/65">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 md:mb-14">
+          <div class="max-w-2xl">
+            <p class="reveal-eyebrow text-xs font-bold uppercase tracking-[0.2em] text-[#D9822B] mb-3">
+              EXPERIÊNCIAS ÚNICAS
+            </p>
+            <h2 class="reveal-title font-serif text-3xl sm:text-4xl font-bold text-[#0A4B54]">
+              Passeios Mais Desejados
+            </h2>
+            <p class="reveal-subtitle mt-3 text-[#122428]/75 text-base sm:text-lg leading-relaxed">
+              Roteiros com saídas diárias garantidas e os melhores guias locais.
+            </p>
+          </div>
+
+          <!-- Filtros interativos (Pills) -->
+          <div class="flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Filtrar passeios por categoria">
+            <button type="button" role="tab" aria-selected="true" data-filter="todos" class="pill-filter btn-press px-4 py-2 rounded-full text-sm font-semibold bg-[#0A4B54] text-white shadow-sm whitespace-nowrap">
+              Todos
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="praia" class="pill-filter btn-press px-4 py-2 rounded-full text-sm font-medium bg-white/80 text-[#0A4B54] border border-[#0A4B54]/15 hover:border-[#0A4B54]/35 whitespace-nowrap">
+              Praia
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="aventura" class="pill-filter btn-press px-4 py-2 rounded-full text-sm font-medium bg-white/80 text-[#0A4B54] border border-[#0A4B54]/15 hover:border-[#0A4B54]/35 whitespace-nowrap">
+              Aventura
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="sunset" class="pill-filter btn-press px-4 py-2 rounded-full text-sm font-medium bg-white/80 text-[#0A4B54] border border-[#0A4B54]/15 hover:border-[#0A4B54]/35 whitespace-nowrap">
+              Sunset
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="cultural" class="pill-filter btn-press px-4 py-2 rounded-full text-sm font-medium bg-white/80 text-[#0A4B54] border border-[#0A4B54]/15 hover:border-[#0A4B54]/35 whitespace-nowrap">
+              Cultural
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback ativo de busca, quando aplicado -->
+        <div id="active-search-feedback" class="hidden mb-8 bg-white/80 backdrop-blur-md border border-[#0A4B54]/15 rounded-xl px-4 py-3 text-sm text-[#0A4B54]">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-[#D9822B]"></i>
+              <span id="active-search-label">Mostrando passeios filtrados.</span>
+            </div>
+            <button id="clear-search-filter" type="button" class="btn-press text-xs font-semibold text-[#D9822B] hover:underline whitespace-nowrap">
+              Limpar filtros
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid de Cards de Passeio -->
+        <div id="tours-grid" class="stagger-container tours-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
+          <!-- Renderizado inicialmente com os 3 passeios principais no HTML para carregamento instantâneo e sem layout shift -->
+          <article class="stagger-card interactive-card glass-light rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative aspect-[16/10] overflow-hidden bg-[#0A4B54]/10">
+              <img
+                src="assets/images/tour-piscinas.jpg"
+                alt="Trilha das Piscinas Naturais pelas falésias e águas cristalinas"
+                decoding="async"
+                class="card-media w-full h-full object-cover"
+              />
+              <span class="absolute top-3.5 left-3.5 bg-[#0A4B54]/85 backdrop-blur-md text-white text-xs font-semibold px-3 py-1 rounded-full">
+                3h • Aventura
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-1.5 text-xs font-semibold text-[#D9822B] mb-2">
+                  <span>★ 4.9</span>
+                  <span class="text-[#122428]/55 font-normal">(68 avaliações)</span>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-[#0A4B54] leading-snug">
+                  Trilha das Piscinas Naturais
+                </h3>
+                <p class="mt-2.5 text-sm text-[#122428]/75 leading-relaxed">
+                  Caminhada guiada pelas falésias e mergulho livre em piscinas de águas cristalinas com guia local.
+                </p>
+              </div>
+              <div class="mt-6 pt-5 border-t border-[#0A4B54]/10 flex items-center justify-between gap-4">
+                <div>
+                  <span class="block text-lg font-bold text-[#0A4B54]">R$ 290</span>
+                  <span class="block text-xs text-[#122428]/60">/ por pessoa</span>
+                </div>
+                <button
+                  type="button"
+                  data-open-booking="Trilha das Piscinas Naturais"
+                  data-tour-price="290"
+                  class="btn-press cta-amber bg-[#D9822B] text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md whitespace-nowrap"
+                >
+                  Reservar Agora
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="stagger-card interactive-card glass-light rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative aspect-[16/10] overflow-hidden bg-[#0A4B54]/10">
+              <img
+                src="assets/images/tour-barco.jpg"
+                alt="Passeio de Barco e Snorkel em baía tropical preservada"
+                decoding="async"
+                class="card-media w-full h-full object-cover"
+              />
+              <span class="absolute top-3.5 left-3.5 bg-[#0A4B54]/85 backdrop-blur-md text-white text-xs font-semibold px-3 py-1 rounded-full">
+                6h • Marítimo
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-1.5 text-xs font-semibold text-[#D9822B] mb-2">
+                  <span>★ 5.0</span>
+                  <span class="text-[#122428]/55 font-normal">(93 avaliações)</span>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-[#0A4B54] leading-snug">
+                  Passeio de Barco &amp; Snorkel
+                </h3>
+                <p class="mt-2.5 text-sm text-[#122428]/75 leading-relaxed">
+                  Navegação por baías preservadas, paradas para mergulho com vida marinha e almoço a bordo.
+                </p>
+              </div>
+              <div class="mt-6 pt-5 border-t border-[#0A4B54]/10 flex items-center justify-between gap-4">
+                <div>
+                  <span class="block text-lg font-bold text-[#0A4B54]">R$ 450</span>
+                  <span class="block text-xs text-[#122428]/60">/ por pessoa</span>
+                </div>
+                <button
+                  type="button"
+                  data-open-booking="Passeio de Barco & Snorkel"
+                  data-tour-price="450"
+                  class="btn-press cta-amber bg-[#D9822B] text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md whitespace-nowrap"
+                >
+                  Reservar Agora
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="stagger-card interactive-card glass-light rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative aspect-[16/10] overflow-hidden bg-[#0A4B54]/10">
+              <img
+                src="assets/images/tour-sunset.jpg"
+                alt="Expedição Pôr do Sol e Falésias em veículo 4x4"
+                decoding="async"
+                class="card-media w-full h-full object-cover"
+              />
+              <span class="absolute top-3.5 left-3.5 bg-[#0A4B54]/85 backdrop-blur-md text-white text-xs font-semibold px-3 py-1 rounded-full">
+                4h • Sunset
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-1.5 text-xs font-semibold text-[#D9822B] mb-2">
+                  <span>★ 4.8</span>
+                  <span class="text-[#122428]/55 font-normal">(39 avaliações)</span>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-[#0A4B54] leading-snug">
+                  Expedição Pôr do Sol &amp; Falésias
+                </h3>
+                <p class="mt-2.5 text-sm text-[#122428]/75 leading-relaxed">
+                  Roteiro em veículo 4x4 até os mirantes mais altos para assistir ao pôr do sol com brinde especial.
+                </p>
+              </div>
+              <div class="mt-6 pt-5 border-t border-[#0A4B54]/10 flex items-center justify-between gap-4">
+                <div>
+                  <span class="block text-lg font-bold text-[#0A4B54]">R$ 320</span>
+                  <span class="block text-xs text-[#122428]/60">/ por pessoa</span>
+                </div>
+                <button
+                  type="button"
+                  data-open-booking="Expedição Pôr do Sol & Falésias"
+                  data-tour-price="320"
+                  class="btn-press cta-amber bg-[#D9822B] text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md whitespace-nowrap"
+                >
+                  Reservar Agora
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-14 text-center">
+          <button
+            id="toggle-all-tours"
+            type="button"
+            class="btn-press cta-outline-teal inline-flex items-center justify-center gap-2 border-2 border-[#0A4B54] text-[#0A4B54] font-semibold text-sm px-8 py-3.5 rounded-xl transition-colors whitespace-nowrap"
+          >
+            <span>Ver Todos os Passeios</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 6: POR QUE VIAJAR COM A EXPLOREX? -->
+    <section id="sobre" class="py-24 md:py-32 lg:py-36 px-4 sm:px-6 lg:px-8 bg-[#F7F9FA]">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 md:mb-16">
+          <p class="reveal-eyebrow text-xs font-bold uppercase tracking-[0.2em] text-[#D9822B] mb-3">
+            O PADRÃO EXPLOREX
+          </p>
+          <h2 class="reveal-title font-serif text-3xl sm:text-4xl font-bold text-[#0A4B54]">
+            Por que Viajar com a ExploreX?
+          </h2>
+          <p class="reveal-subtitle mt-3.5 text-[#122428]/75 text-base sm:text-lg leading-relaxed">
+            Criamos experiências que vão além do convencional, com foco total no seu conforto e segurança.
+          </p>
+        </div>
+
+        <div class="stagger-container grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
+          <article class="stagger-card glass-value-card rounded-2xl p-8">
+            <div class="w-12 h-12 rounded-xl bg-[#0A4B54] text-[#EBA04E] flex items-center justify-center mb-6 shadow-md">
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-[#0A4B54] mb-3">
+              Guias Locais Certificados
+            </h3>
+            <p class="text-sm sm:text-base text-[#122428]/75 leading-relaxed">
+              Moradores apaixonados pela região, credenciados pelo Ministério do Turismo, prontos para revelar segredos que não estão nos mapas.
+            </p>
+          </article>
+
+          <article class="stagger-card glass-value-card rounded-2xl p-8">
+            <div class="w-12 h-12 rounded-xl bg-[#0A4B54] text-[#EBA04E] flex items-center justify-center mb-6 shadow-md">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-[#0A4B54] mb-3">
+              Cancelamento Sem Taxas
+            </h3>
+            <p class="text-sm sm:text-base text-[#122428]/75 leading-relaxed">
+              Planos mudam e nós entendemos. Oferecemos cancelamento gratuito e reembolso integral até 24h antes da maioria dos passeios.
+            </p>
+          </article>
+
+          <article class="stagger-card glass-value-card rounded-2xl p-8">
+            <div class="w-12 h-12 rounded-xl bg-[#0A4B54] text-[#EBA04E] flex items-center justify-center mb-6 shadow-md">
+              <i data-lucide="compass" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-[#0A4B54] mb-3">
+              Roteiros 100% Exclusivos
+            </h3>
+            <p class="text-sm sm:text-base text-[#122428]/75 leading-relaxed">
+              Grupos reduzidos, horários inteligentes para evitar aglomerações e acesso a locais exclusivos de preservação.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 7: DEPOIMENTOS & PROVA SOCIAL -->
+    <section id="experiencias" class="py-24 md:py-32 lg:py-36 px-4 sm:px-6 lg:px-8 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 md:mb-16">
+          <p class="reveal-eyebrow text-xs font-bold uppercase tracking-[0.2em] text-[#D9822B] mb-3">
+            HISTÓRIAS REAIS
+          </p>
+          <h2 class="reveal-title font-serif text-3xl sm:text-4xl font-bold text-[#0A4B54]">
+            O Que Dizem Nossos Viajantes
+          </h2>
+          <p class="reveal-subtitle mt-3.5 text-[#122428]/75 text-base sm:text-lg leading-relaxed">
+            Quem viaja com a gente coleciona memórias para a vida toda.
+          </p>
+        </div>
+
+        <div class="stagger-container grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
+          <article class="stagger-card interactive-card glass-light rounded-2xl p-8 flex flex-col justify-between border border-[#0A4B54]/10">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <div class="text-[#D9822B] tracking-widest text-sm" aria-label="Avaliação 5 de 5 estrelas">★★★★★</div>
+                <span class="text-xs font-medium text-[#0A4B54]/70 bg-[#EBF2F3] px-3 py-1 rounded-full whitespace-nowrap">
+                  Passeio de Barco &amp; Snorkel
+                </span>
+              </div>
+              <blockquote class="text-sm sm:text-base text-[#122428]/85 leading-relaxed">
+                "Superou todas as expectativas! O guia sabia exatamente onde encontrar os golfinhos antes dos outros barcos chegarem. Organização impecável e segurança total do início ao fim."
+              </blockquote>
+            </div>
+            <div class="mt-7 pt-5 border-t border-[#0A4B54]/10 flex items-center gap-3.5">
+              <img
+                src="assets/images/avatar-mariana.jpg"
+                alt="Retrato de Mariana Santos"
+                decoding="async"
+                class="w-12 h-12 rounded-full object-cover ring-2 ring-[#D9822B]/30 shrink-0"
+              />
+              <div>
+                <p class="font-semibold text-sm text-[#0A4B54]">Mariana Santos</p>
+                <p class="text-xs text-[#122428]/60">São Paulo, SP</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="stagger-card interactive-card glass-light rounded-2xl p-8 flex flex-col justify-between border border-[#0A4B54]/10">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <div class="text-[#D9822B] tracking-widest text-sm" aria-label="Avaliação 5 de 5 estrelas">★★★★★</div>
+                <span class="text-xs font-medium text-[#0A4B54]/70 bg-[#EBF2F3] px-3 py-1 rounded-full whitespace-nowrap">
+                  Pôr do Sol &amp; Falésias
+                </span>
+              </div>
+              <blockquote class="text-sm sm:text-base text-[#122428]/85 leading-relaxed">
+                "A melhor experiência da nossa viagem. O jipe 4x4 era super confortável, a equipe atenciosa e o pôr do sol no mirante foi inesquecível. Com certeza reservaremos mais vezes!"
+              </blockquote>
+            </div>
+            <div class="mt-7 pt-5 border-t border-[#0A4B54]/10 flex items-center gap-3.5">
+              <img
+                src="assets/images/avatar-lucas.jpg"
+                alt="Retrato de Lucas Ferreira"
+                decoding="async"
+                class="w-12 h-12 rounded-full object-cover ring-2 ring-[#D9822B]/30 shrink-0"
+              />
+              <div>
+                <p class="font-semibold text-sm text-[#0A4B54]">Lucas Ferreira</p>
+                <p class="text-xs text-[#122428]/60">Curitiba, PR</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="stagger-card interactive-card glass-light rounded-2xl p-8 flex flex-col justify-between border border-[#0A4B54]/10">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <div class="text-[#D9822B] tracking-widest text-sm" aria-label="Avaliação 5 de 5 estrelas">★★★★★</div>
+                <span class="text-xs font-medium text-[#0A4B54]/70 bg-[#EBF2F3] px-3 py-1 rounded-full whitespace-nowrap">
+                  Trilha das Piscinas Naturais
+                </span>
+              </div>
+              <blockquote class="text-sm sm:text-base text-[#122428]/85 leading-relaxed">
+                "Cuidado genuíno com a natureza e com o cliente. O suporte nos atendeu rápido pelo WhatsApp para tirar dúvidas antes de agendar. Recomendo de olhos fechados!"
+              </blockquote>
+            </div>
+            <div class="mt-7 pt-5 border-t border-[#0A4B54]/10 flex items-center gap-3.5">
+              <img
+                src="assets/images/avatar-beatriz.jpg"
+                alt="Retrato de Beatriz Medeiros"
+                decoding="async"
+                class="w-12 h-12 rounded-full object-cover ring-2 ring-[#D9822B]/30 shrink-0"
+              />
+              <div>
+                <p class="font-semibold text-sm text-[#0A4B54]">Beatriz Medeiros</p>
+                <p class="text-xs text-[#122428]/60">Belo Horizonte, MG</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 8: NÚMEROS DE IMPACTO (COUNTER STATS) -->
+    <section aria-label="Números de impacto ExploreX" class="bg-[#0A4B54] stats-pattern py-20 md:py-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <div aria-hidden="true" class="ambient-orb absolute -top-24 -left-24 w-72 h-72 rounded-full bg-[#D9822B]/20 blur-3xl pointer-events-none"></div>
+      <div aria-hidden="true" class="ambient-orb-delayed absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-white/10 blur-3xl pointer-events-none"></div>
+
+      <div class="stagger-container relative z-10 max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 text-center text-white">
+        <div class="stagger-card p-4">
+          <div class="font-serif text-4xl sm:text-5xl font-bold text-[#EBA04E] tracking-tight">
+            <span class="counter-num" data-target="50" data-decimals="0">50</span><span>+</span>
+          </div>
+          <p class="mt-2.5 text-sm sm:text-base text-white/85 font-medium">Destinos Explorados</p>
+        </div>
+
+        <div class="stagger-card p-4">
+          <div class="font-serif text-4xl sm:text-5xl font-bold text-[#EBA04E] tracking-tight">
+            <span class="counter-num" data-target="2" data-decimals="0">2</span><span>M+</span>
+          </div>
+          <p class="mt-2.5 text-sm sm:text-base text-white/85 font-medium">Viajantes Atendidos</p>
+        </div>
+
+        <div class="stagger-card p-4">
+          <div class="font-serif text-4xl sm:text-5xl font-bold text-[#EBA04E] tracking-tight">
+            <span class="counter-num" data-target="85" data-decimals="0">85</span><span>%</span>
+          </div>
+          <p class="mt-2.5 text-sm sm:text-base text-white/85 font-medium">Clientes que Viajam Novamente</p>
+        </div>
+
+        <div class="stagger-card p-4">
+          <div class="font-serif text-4xl sm:text-5xl font-bold text-[#EBA04E] tracking-tight">
+            <span class="counter-num" data-target="4.9" data-decimals="1">4.9</span><span>/5</span>
+          </div>
+          <p class="mt-2.5 text-sm sm:text-base text-white/85 font-medium">Avaliação Média dos Passeios</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 9: PRÉ-FOOTER / CAPTURA DE LEADS COM RECAPTCHA -->
+    <section id="contato" class="py-20 md:py-28 lg:py-28 px-4 sm:px-6 lg:px-8 bg-[#F7F9FA]">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-8 md:mb-10">
+          <p class="reveal-eyebrow text-xs font-bold uppercase tracking-[0.2em] text-[#D9822B] mb-2.5">
+            RESERVE COM CONDIÇÕES EXCLUSIVAS
+          </p>
+          <h2 class="reveal-title font-serif text-3xl sm:text-4xl font-bold text-[#0A4B54]">
+            Planeje Sua Próxima Viagem
+          </h2>
+          <p class="reveal-subtitle mt-3 text-[#122428]/75 text-base sm:text-lg leading-relaxed">
+            Preencha o formulário abaixo para receber roteiros sob medida e garantir 15% OFF na sua primeira reserva.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-[#0A4B54] text-white p-6 sm:p-8 lg:p-10 relative overflow-hidden shadow-2xl">
+          <img
+            src="assets/images/cta-sunset-overlook.jpg"
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            class="cta-bg-drift absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none select-none"
+          />
+          <div
+            aria-hidden="true"
+            class="absolute inset-0 pointer-events-none"
+            style="background: linear-gradient(105deg, rgba(10, 75, 84, 0.96) 0%, rgba(10, 75, 84, 0.88) 55%, rgba(8, 50, 56, 0.82) 100%);"
+          ></div>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-6">
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#EBA04E] mb-3">
+                ATENDIMENTO PERSONALIZADO
+              </p>
+              <h3 class="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] font-bold leading-tight text-white">
+                Sua próxima grande história começa aqui
+              </h3>
+              <p class="mt-4 text-base sm:text-lg text-white/85 leading-relaxed">
+                Garanta sua vaga nos passeios mais desejados da temporada. Reserve hoje em até 10x sem juros.
+              </p>
+
+              <ul class="mt-8 space-y-3.5 text-sm text-white/90">
+                <li class="flex items-center gap-3">
+                  <span class="w-6 h-6 rounded-full bg-[#D9822B]/20 text-[#EBA04E] inline-flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <span>Curadoria personalizada conforme seu ritmo de viagem</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-6 h-6 rounded-full bg-[#D9822B]/20 text-[#EBA04E] inline-flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <span>15% OFF na primeira reserva com atendimento imediato</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-6 h-6 rounded-full bg-[#D9822B]/20 text-[#EBA04E] inline-flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <span>Cancelamento gratuito na maioria das experiências</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-6">
+              <form id="lead-capture-form" class="glass-dark rounded-2xl p-6 sm:p-8 space-y-4">
+                <div class="pb-2 border-b border-white/15">
+                  <h4 class="font-serif text-xl sm:text-2xl font-bold text-white">
+                    Solicite Seu Roteiro &amp; Ofertas
+                  </h4>
+                  <p class="mt-1 text-xs sm:text-sm text-white/75">
+                    Receba opções exclusivas e disponibilidade em instantes.
+                  </p>
+                </div>
+
+                <div class="lead-input-group">
+                <label for="lead-name" class="block text-xs font-semibold uppercase tracking-wider text-white/80 mb-1.5">
+                  Nome completo
+                </label>
+                <input
+                  id="lead-name"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="Ex.: Mariana Santos"
+                  class="w-full px-4 py-3 rounded-xl bg-white/95 text-[#122428] text-sm placeholder:text-[#122428]/45 focus:outline-none focus:ring-2 focus:ring-[#D9822B]"
+                />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="lead-input-group">
+                  <label for="lead-email" class="block text-xs font-semibold uppercase tracking-wider text-white/80 mb-1.5">
+                    E-mail
+                  </label>
+                  <input
+                    id="lead-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="voce@email.com"
+                    class="w-full px-4 py-3 rounded-xl bg-white/95 text-[#122428] text-sm placeholder:text-[#122428]/45 focus:outline-none focus:ring-2 focus:ring-[#D9822B]"
+                  />
+                </div>
+
+                <div class="lead-input-group">
+                  <label for="lead-whatsapp" class="block text-xs font-semibold uppercase tracking-wider text-white/80 mb-1.5">
+                    WhatsApp
+                  </label>
+                  <input
+                    id="lead-whatsapp"
+                    name="whatsapp"
+                    type="tel"
+                    inputmode="numeric"
+                    required
+                    maxlength="15"
+                    placeholder="(11) 99999-9999"
+                    class="w-full px-4 py-3 rounded-xl bg-white/95 text-[#122428] text-sm placeholder:text-[#122428]/45 focus:outline-none focus:ring-2 focus:ring-[#D9822B]"
+                  />
+                </div>
+              </div>
+
+              <div class="lead-input-group relative" data-custom-dropdown="lead-destination">
+                <span id="lead-destination-label-text" class="block text-xs font-semibold uppercase tracking-wider text-white/80 mb-1.5">
+                  Destino de interesse
+                </span>
+                <input type="hidden" id="lead-destination" name="destination" value="" />
+                <button
+                  type="button"
+                  id="lead-destination-trigger"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-labelledby="lead-destination-label-text lead-destination-selected"
+                  class="btn-press w-full px-4 pr-9 py-3 rounded-xl bg-white/95 text-[#122428] text-sm text-left relative flex items-center focus:outline-none focus:ring-2 focus:ring-[#D9822B]"
+                >
+                  <span id="lead-destination-selected" class="truncate text-[#122428]/55">Selecione um destino ou passeio...</span>
+                  <i data-lucide="chevron-down" class="dropdown-chevron w-4 h-4 text-[#0A4B54] absolute right-3.5 pointer-events-none transition-transform duration-150"></i>
+                </button>
+                <ul
+                  role="listbox"
+                  aria-labelledby="lead-destination-label-text"
+                  class="custom-dropdown-menu hidden absolute left-0 right-0 mt-2 bg-white rounded-xl shadow-2xl border border-[#0A4B54]/15 py-1.5 z-40 text-sm text-[#122428]"
+                >
+                  <li role="option" aria-selected="false" data-value="Fernando de Noronha, PE" class="px-4 py-2.5 cursor-pointer hover:bg-[#EBF2F3]">Fernando de Noronha, PE</li>
+                  <li role="option" aria-selected="false" data-value="Lençóis Maranhenses, MA" class="px-4 py-2.5 cursor-pointer hover:bg-[#EBF2F3]">Lençóis Maranhenses, MA</li>
+                  <li role="option" aria-selected="false" data-value="Costa Amalfitana, Itália" class="px-4 py-2.5 cursor-pointer hover:bg-[#EBF2F3]">Costa Amalfitana, Itália</li>
+                  <li role="option" aria-selected="false" data-value="Roteiros Exclusivos Personalizados" class="px-4 py-2.5 cursor-pointer hover:bg-[#EBF2F3]">Roteiros Exclusivos Personalizados</li>
+                </ul>
+              </div>
+
+              <!-- Widget visível reCAPTCHA v2/v3 integrado -->
+              <div class="lead-input-group rounded-xl bg-white/95 text-[#122428] px-4 py-3 flex items-center justify-between gap-4 border border-white/40">
+                <button
+                  id="recaptcha-trigger"
+                  type="button"
+                  role="checkbox"
+                  aria-checked="false"
+                  class="btn-press flex items-center gap-3 text-left focus:outline-none"
+                >
+                  <span
+                    id="recaptcha-box"
+                    class="w-6 h-6 rounded border-2 border-[#0A4B54]/40 bg-white flex items-center justify-center transition-colors shrink-0"
+                  ></span>
+                  <span id="recaptcha-label" class="text-sm font-medium text-[#122428]">
+                    Não sou um robô
+                  </span>
+                </button>
+                <div class="flex flex-col items-center text-[10px] leading-tight text-[#122428]/65 shrink-0">
+                  <i data-lucide="shield-check" class="w-5 h-5 text-[#0A4B54] mb-0.5"></i>
+                  <span class="font-semibold">reCAPTCHA</span>
+                  <span>v2/v3 • LGPD</span>
+                </div>
+              </div>
+
+              <!-- Checkbox obrigatório LGPD -->
+              <label class="lead-input-group flex items-start gap-2.5 text-xs text-white/90 cursor-pointer">
+                <input
+                  id="lead-lgpd-consent"
+                  type="checkbox"
+                  required
+                  class="mt-0.5 w-4 h-4 rounded accent-[#D9822B] cursor-pointer shrink-0"
+                />
+                <span>
+                  Concordo em receber ofertas de passeios e aceito a
+                  <button type="button" data-open-privacy class="underline text-[#F5BE7A] hover:text-white font-semibold">
+                    Política de Privacidade
+                  </button>.
+                </span>
+              </label>
+
+              <p id="lead-form-error" role="alert" class="hidden text-xs font-semibold text-[#FFD29D] bg-black/25 px-3 py-2 rounded-lg"></p>
+
+              <button
+                type="submit"
+                class="btn-press cta-amber w-full bg-[#D9822B] text-white font-semibold text-sm sm:text-base py-3.5 px-6 rounded-xl shadow-lg inline-flex items-center justify-center gap-2 whitespace-nowrap"
+              >
+                <span>Quero Receber Ofertas &amp; Roteiros</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+
+              <div id="lead-form-success" class="hidden rounded-xl bg-emerald-500/20 border border-emerald-300/40 p-4 text-sm text-white">
+                <p id="lead-success-text" class="font-medium"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SEÇÃO 10: FOOTER (RODAPÉ COMPLETO) -->
+  <footer class="bg-[#083238] text-white border-t border-white/10 pt-20 pb-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+        <!-- Coluna 1: Marca & Sociais -->
+        <div class="lg:col-span-3 space-y-4">
+          <a href="#topo" class="inline-flex items-center gap-2.5 text-white whitespace-nowrap">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white/10 border border-white/15 text-[#D9822B]">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </span>
+            <span class="font-serif text-2xl font-bold tracking-tight">ExploreX</span>
+          </a>
+          <p class="text-sm text-white/75 leading-relaxed max-w-xs">
+            Curadoria de experiências autênticas, roteiros costeiros e expedições com guias locais certificados no Brasil e na Europa.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#contato" aria-label="Instagram ExploreX" class="btn-press w-9 h-9 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center text-white/85 hover:text-[#D9822B] hover:border-[#D9822B]/50 transition-colors">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="#contato" aria-label="YouTube ExploreX" class="btn-press w-9 h-9 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center text-white/85 hover:text-[#D9822B] hover:border-[#D9822B]/50 transition-colors">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+            </a>
+            <a href="#contato" aria-label="Facebook ExploreX" class="btn-press w-9 h-9 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center text-white/85 hover:text-[#D9822B] hover:border-[#D9822B]/50 transition-colors">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+            </a>
+            <a href="#contato" aria-label="TikTok ExploreX" class="btn-press w-9 h-9 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center text-white/85 hover:text-[#D9822B] hover:border-[#D9822B]/50 transition-colors">
+              <i data-lucide="music-2" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Coluna 2: Descubra -->
+        <div class="lg:col-span-2">
+          <h3 class="font-sans text-xs font-bold uppercase tracking-[0.18em] text-[#EBA04E] mb-4">Descubra</h3>
+          <ul class="space-y-2.5 text-sm text-white/75">
+            <li><a href="#destinos" class="hover:text-white transition-colors">Destinos Populares</a></li>
+            <li><a href="#passeios" data-select-destination="praia" class="hover:text-white transition-colors">Passeios de Barco</a></li>
+            <li><a href="#passeios" data-select-destination="aventura" class="hover:text-white transition-colors">Trilhas &amp; Ecoturismo</a></li>
+            <li><a href="#passeios" data-select-destination="cultural" class="hover:text-white transition-colors">Experiências Culturais</a></li>
+            <li><a href="#passeios" data-select-destination="sunset" class="hover:text-white transition-colors">Expedições Sunset</a></li>
+          </ul>
+        </div>
+
+        <!-- Coluna 3: Empresa -->
+        <div class="lg:col-span-2">
+          <h3 class="font-sans text-xs font-bold uppercase tracking-[0.18em] text-[#EBA04E] mb-4">Empresa</h3>
+          <ul class="space-y-2.5 text-sm text-white/75">
+            <li><a href="#sobre" class="hover:text-white transition-colors">Sobre a ExploreX</a></li>
+            <li><a href="#sobre" class="hover:text-white transition-colors">Sustentabilidade &amp; Impacto</a></li>
+            <li><a href="#contato" class="hover:text-white transition-colors">Trabalhe Conosco</a></li>
+            <li><a href="#experiencias" class="hover:text-white transition-colors">Blog de Viagens</a></li>
+            <li><a href="#contato" class="hover:text-white transition-colors">Seja um Guia Parceiro</a></li>
+          </ul>
+        </div>
+
+        <!-- Coluna 4: Ajuda -->
+        <div class="lg:col-span-2">
+          <h3 class="font-sans text-xs font-bold uppercase tracking-[0.18em] text-[#EBA04E] mb-4">Ajuda</h3>
+          <ul class="space-y-2.5 text-sm text-white/75">
+            <li><a href="#contato" class="hover:text-white transition-colors">Central de Ajuda (FAQ)</a></li>
+            <li><a href="#sobre" class="hover:text-white transition-colors">Políticas de Cancelamento</a></li>
+            <li><a href="#sobre" class="hover:text-white transition-colors">Segurança nas Atividades</a></li>
+            <li><button type="button" data-open-privacy class="hover:text-white transition-colors text-left">Termos de Uso</button></li>
+            <li><button type="button" data-open-privacy class="hover:text-white transition-colors text-left">Política de Privacidade</button></li>
+          </ul>
+        </div>
+
+        <!-- Coluna 5: Contato & Selos -->
+        <div class="lg:col-span-3 space-y-4">
+          <h3 class="font-sans text-xs font-bold uppercase tracking-[0.18em] text-[#EBA04E]">Contato &amp; Selos</h3>
+          <ul class="space-y-2.5 text-sm text-white/85">
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-[#D9822B] shrink-0"></i>
+              <span>0800 555 2026</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="message-circle" class="w-4 h-4 text-[#D9822B] shrink-0"></i>
+              <span>WhatsApp: (11) 99999-2026</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="mail" class="w-4 h-4 text-[#D9822B] shrink-0"></i>
+              <span>contato@explorex.com.br</span>
+            </li>
+          </ul>
+
+          <div class="pt-3 flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-white/10 border border-white/15 px-2.5 py-1.5 rounded-lg text-white/90">
+              <i data-lucide="badge-check" class="w-3.5 h-3.5 text-[#EBA04E]"></i>
+              Cadastur
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-white/10 border border-white/15 px-2.5 py-1.5 rounded-lg text-white/90">
+              <i data-lucide="landmark" class="w-3.5 h-3.5 text-[#EBA04E]"></i>
+              Ministério do Turismo
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-white/10 border border-white/15 px-2.5 py-1.5 rounded-lg text-white/90">
+              <i data-lucide="lock" class="w-3.5 h-3.5 text-[#EBA04E]"></i>
+              Compra Segura SSL
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+        <p>© 2026 ExploreX Turismo &amp; Experiências Ltda. Todos os direitos reservados.</p>
+        <div class="flex items-center gap-5">
+          <button type="button" data-open-privacy class="hover:text-white underline transition-colors whitespace-nowrap">
+            Política de Privacidade (LGPD)
+          </button>
+          <button type="button" id="reopen-cookie-settings" class="hover:text-white transition-colors whitespace-nowrap">
+            Preferências de Cookies
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- COMPONENTE 0: BANNER LGPD (COOKIE CONSENT) -->
+  <aside
+    id="lgpd-banner"
+    aria-label="Aviso de cookies e privacidade"
+    class="lgpd-banner fixed left-4 right-4 md:left-6 md:right-28 lg:max-w-2xl z-40 rounded-2xl p-4 sm:px-5 sm:py-4 text-white shadow-2xl border border-white/15 hidden"
+    style="background: rgba(10, 75, 84, 0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);"
+  >
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <p class="text-xs sm:text-sm text-white/90 leading-relaxed">
+        Valorizamos sua privacidade. Nós utilizamos cookies para personalizar sua experiência, analisar tráfego e oferecer passeios sob medida. Ao continuar, você concorda com nossa
+        <button type="button" data-open-privacy class="underline font-semibold text-[#F5BE7A] hover:text-white">
+          Política de Privacidade
+        </button>.
+      </p>
+      <div class="flex items-center gap-3 shrink-0">
+        <button
+          id="lgpd-preferences-btn"
+          type="button"
+          class="btn-press text-xs sm:text-sm font-medium text-white/85 hover:text-white underline px-2 py-2 whitespace-nowrap"
+        >
+          Preferências
+        </button>
+        <button
+          id="lgpd-accept-btn"
+          type="button"
+          class="btn-press cta-amber bg-[#D9822B] text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md whitespace-nowrap"
+        >
+          Aceitar Todos
+        </button>
+      </div>
+    </div>
+
+    <div id="lgpd-preferences-panel" class="hidden mt-4 pt-4 border-t border-white/15 space-y-3 text-xs">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <label class="flex items-center gap-2 bg-white/10 px-3 py-2 rounded-lg">
+          <input type="checkbox" checked disabled class="accent-[#D9822B]" />
+          <span>Essenciais (Obrigatórios)</span>
+        </label>
+        <label class="flex items-center gap-2 bg-white/10 px-3 py-2 rounded-lg cursor-pointer">
+          <input id="cookie-analytics" type="checkbox" checked class="accent-[#D9822B]" />
+          <span>Analíticos &amp; Desempenho</span>
+        </label>
+        <label class="flex items-center gap-2 bg-white/10 px-3 py-2 rounded-lg cursor-pointer">
+          <input id="cookie-personalization" type="checkbox" checked class="accent-[#D9822B]" />
+          <span>Passeios sob Medida</span>
+        </label>
+      </div>
+      <div class="flex justify-end">
+        <button id="lgpd-save-prefs-btn" type="button" class="btn-press bg-white text-[#0A4B54] font-semibold px-4 py-1.5 rounded-lg whitespace-nowrap">
+          Salvar Preferências
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- COMPONENTE 11: WHATSAPP FLUTUANTE INTERATIVO -->
+  <div class="fixed safe-bottom-floating right-5 sm:right-6 z-40 flex flex-col items-end gap-3">
+    <div
+      id="whatsapp-bubble"
+      class="hidden max-w-[260px] bg-white text-[#122428] rounded-2xl rounded-br-sm p-3.5 shadow-2xl border border-[#0A4B54]/15 text-xs sm:text-sm leading-snug relative"
+    >
+      <button
+        id="whatsapp-bubble-close"
+        type="button"
+        aria-label="Fechar mensagem de boas-vindas"
+        class="btn-press absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#0A4B54] text-white flex items-center justify-center shadow"
+      >
+        <i data-lucide="x" class="w-3 h-3"></i>
+      </button>
+      <p>Olá! Precisa de ajuda para escolher seu passeio? Fale conosco agora! 💬</p>
+    </div>
+
+    <a
+      href="https://wa.me/5511999992026?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20os%20passeios%20da%20ExploreX."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Conversar no WhatsApp com a ExploreX"
+      class="btn-press cta-amber relative w-14 h-14 rounded-full bg-[#D9822B] text-white flex items-center justify-center shadow-2xl"
+    >
+      <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.141 5.266-1.375c1.469.797 3.109 1.219 4.766 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-1.984 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.656-3.094-1.344-5.109-4.484-5.266-4.688-.156-.203-1.25-1.672-1.25-3.188s.797-2.266 1.078-2.578c.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.156.344-.313.516-.156.188-.328.406-.469.547-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.609.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z" />
+      </svg>
+      <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#0A4B54] border-2 border-white text-white text-[10px] font-bold flex items-center justify-center">
+        1
+      </span>
+    </a>
+  </div>
+
+  <!-- COMPONENTE 12: MODAL INTERNO DE POLÍTICA DE PRIVACIDADE (LGPD) -->
+  <div
+    id="privacy-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="privacy-modal-title"
+    class="modal-backdrop fixed inset-0 z-50 bg-[#083238]/75 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+  >
+    <div class="modal-panel bg-white text-[#122428] rounded-3xl max-w-3xl w-full max-h-[88svh] flex flex-col shadow-2xl border border-[#0A4B54]/10 overflow-hidden">
+      <div class="px-6 sm:px-8 py-5 bg-[#0A4B54] text-white flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-3">
+          <i data-lucide="shield-check" class="w-5 h-5 text-[#EBA04E] shrink-0"></i>
+          <h2 id="privacy-modal-title" class="font-serif text-lg sm:text-xl font-bold leading-snug">
+            Política de Privacidade e Proteção de Dados — ExploreX (LGPD)
+          </h2>
+        </div>
+        <button
+          type="button"
+          data-close-modal="privacy-modal"
+          aria-label="Fechar Política de Privacidade"
+          class="btn-press w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="modal-scroll-body p-6 sm:p-8 overflow-y-auto space-y-6 text-sm leading-relaxed text-[#122428]/85">
+        <section>
+          <h3 class="font-serif text-lg font-bold text-[#0A4B54] mb-1.5">1. Coleta de Dados Pessoais</h3>
+          <p>
+            A ExploreX coleta apenas os dados estritamente necessários para viabilizar reservas, atendimento consultivo e personalização de roteiros turísticos, incluindo nome completo, e-mail, número de WhatsApp, destino de interesse e preferências de viagem fornecidas voluntariamente nos formulários do site.
+          </p>
+        </section>
+
+        <section>
+          <h3 class="font-serif text-lg font-bold text-[#0A4B54] mb-1.5">2. Finalidade do Tratamento</h3>
+          <p>
+            Seus dados são utilizados para confirmar reservas junto a guias certificados, prestar suporte 24h durante a experiência, enviar roteiros sob medida e cumprir obrigações legais e regulatórias aplicáveis ao setor de turismo (Cadastur / Ministério do Turismo), em estrita observância à Lei nº 13.709/2018 (LGPD).
+          </p>
+        </section>
+
+        <section>
+          <h3 class="font-serif text-lg font-bold text-[#0A4B54] mb-1.5">3. Direitos do Titular (Art. 18 LGPD)</h3>
+          <p>
+            Você pode solicitar, a qualquer momento e gratuitamente: confirmação da existência de tratamento, acesso aos dados, correção de dados incompletos ou desatualizados, anonimização, portabilidade, eliminação dos dados tratados com consentimento ou revogação do consentimento anteriormente concedido.
+          </p>
+        </section>
+
+        <section>
+          <h3 class="font-serif text-lg font-bold text-[#0A4B54] mb-1.5">4. Uso de Cookies</h3>
+          <p>
+            Empregamos cookies essenciais para garantir o funcionamento do widget de reserva e cookies analíticos/de personalização para aprimorar recomendações de passeios. Você pode ajustar suas preferências a qualquer instante por meio do banner de consentimento ou do rodapé.
+          </p>
+        </section>
+
+        <section>
+          <h3 class="font-serif text-lg font-bold text-[#0A4B54] mb-1.5">5. Segurança e Armazenamento</h3>
+          <p>
+            Adotamos criptografia TLS/SSL em trânsito, controles rígidos de acesso, proteção contra acessos automatizados via reCAPTCHA e armazenamento seguro pelo prazo mínimo necessário à prestação dos serviços ou cumprimento de dever legal.
+          </p>
+        </section>
+
+        <section>
+          <h3 class="font-serif text-lg font-bold text-[#0A4B54] mb-1.5">6. Contato do DPO (Encarregado de Dados)</h3>
+          <p>
+            Para exercer seus direitos ou esclarecer dúvidas sobre esta política, entre em contato com nosso Encarregado pelo Tratamento de Dados Pessoais pelo e-mail <a href="mailto:dpo@explorex.com.br" class="font-semibold text-[#D9822B] underline">dpo@explorex.com.br</a>.
+          </p>
+        </section>
+      </div>
+
+      <div class="px-6 sm:px-8 py-4 bg-[#F7F9FA] border-t border-[#0A4B54]/10 flex justify-end shrink-0">
+        <button
+          type="button"
+          data-close-modal="privacy-modal"
+          class="btn-press cta-amber bg-[#D9822B] text-white font-semibold text-sm px-6 py-2.5 rounded-xl shadow-md whitespace-nowrap"
+        >
+          Fechar / Entendi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL INTERATIVO DE RESERVA RÁPIDA -->
+  <div
+    id="booking-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="booking-modal-title"
+    class="modal-backdrop fixed inset-0 z-50 bg-[#083238]/75 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+  >
+    <div class="modal-panel bg-white text-[#122428] rounded-3xl max-w-lg w-full max-h-[90svh] flex flex-col shadow-2xl border border-[#0A4B54]/10 overflow-hidden">
+      <div class="px-6 py-5 bg-[#0A4B54] text-white flex items-center justify-between gap-4 shrink-0">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#EBA04E]">Reserva ExploreX</p>
+          <h2 id="booking-modal-title" class="font-serif text-xl font-bold leading-snug">
+            Agendar Experiência
+          </h2>
+        </div>
+        <button
+          type="button"
+          data-close-modal="booking-modal"
+          aria-label="Fechar janela de reserva"
+          class="btn-press w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="booking-modal-form" class="modal-scroll-body p-6 overflow-y-auto space-y-4">
+        <div class="rounded-xl bg-[#EBF2F3] p-4 flex items-center justify-between gap-4">
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-[#0A4B54]/70">Experiência selecionada</span>
+            <strong id="booking-tour-name" class="font-serif text-lg text-[#0A4B54]">Passeio Personalizado</strong>
+          </div>
+          <div class="text-right shrink-0">
+            <span id="booking-total-price" class="block text-lg font-bold text-[#D9822B]">R$ 760</span>
+            <span id="booking-travelers-label" class="block text-xs text-[#122428]/70">2 Adultos</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="booking-date" class="block text-xs font-semibold uppercase tracking-wider text-[#0A4B54]/75 mb-1.5">Data desejada</label>
+            <input id="booking-date" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#0A4B54]/20 text-sm focus:outline-none focus:border-[#D9822B]" />
+          </div>
+          <div>
+            <label for="booking-travelers" class="block text-xs font-semibold uppercase tracking-wider text-[#0A4B54]/75 mb-1.5">Adultos</label>
+            <input id="booking-travelers" type="number" min="1" max="12" value="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#0A4B54]/20 text-sm focus:outline-none focus:border-[#D9822B]" />
+          </div>
+        </div>
+
+        <div>
+          <label for="booking-name" class="block text-xs font-semibold uppercase tracking-wider text-[#0A4B54]/75 mb-1.5">Seu nome</label>
+          <input id="booking-name" type="text" required placeholder="Nome completo" class="w-full px-3.5 py-2.5 rounded-xl border border-[#0A4B54]/20 text-sm focus:outline-none focus:border-[#D9822B]" />
+        </div>
+
+        <div>
+          <label for="booking-phone" class="block text-xs font-semibold uppercase tracking-wider text-[#0A4B54]/75 mb-1.5">WhatsApp para confirmação</label>
+          <input id="booking-phone" type="tel" inputmode="numeric" maxlength="15" required placeholder="(11) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl border border-[#0A4B54]/20 text-sm focus:outline-none focus:border-[#D9822B]" />
+        </div>
+
+        <div id="booking-modal-success" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-sm text-[#0A4B54]"></div>
+
+        <button type="submit" class="btn-press cta-amber w-full bg-[#D9822B] text-white font-semibold text-sm py-3.5 px-6 rounded-xl shadow-md whitespace-nowrap">
+          Confirmar Pré-Reserva (15% OFF)
+        </button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>
